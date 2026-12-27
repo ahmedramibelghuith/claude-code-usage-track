@@ -5,6 +5,7 @@
   "version": "0.1.0",
   "publisher": "ahmedramibelghuith",
   "author": "Ahmed Rami Belghuith",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/ahmedramibelghuith/claude-code-usage-track.git"

@@ -2,3 +2,4 @@
 test/**
 *.vsix
 .gitignore
+README.fr.md
