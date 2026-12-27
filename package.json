@@ -1,0 +1,127 @@
+{
+  "name": "claude-code-usage-track",
+  "displayName": "Claude Code Usage Track",
+  "description": "Claude Code session and weekly limits, reset countdowns, tokens and estimated API cost, in the VS Code status bar.",
+  "version": "0.1.0",
+  "publisher": "ahmedramibelghuith",
+  "author": "Ahmed Rami Belghuith",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ahmedramibelghuith/claude-code-usage-track.git"
+  },
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeUsage.openDashboard",
+        "title": "Open Dashboard",
+        "category": "Claude Usage",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "claudeUsage.refresh",
+        "title": "Refresh Now",
+        "category": "Claude Usage",
+        "icon": "$(refresh)"
+      }
+    ],
+    "configuration": {
+      "title": "Claude Code Usage Track",
+      "properties": {
+        "claudeUsage.statusBarItems": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "session",
+              "weekly",
+              "reset",
+              "costToday"
+            ]
+          },
+          "uniqueItems": true,
+          "default": [
+            "session",
+            "weekly",
+            "reset",
+            "costToday"
+          ],
+          "description": "What the status bar shows, in order: 5-hour session %, weekly %, time until the session resets, today's estimated API cost."
+        },
+        "claudeUsage.limitsRefreshMinutes": {
+          "type": "number",
+          "default": 5,
+          "minimum": 2,
+          "description": "How often to ask Claude Code for your plan limits. The result is shared between VS Code windows."
+        },
+        "claudeUsage.warningPercent": {
+          "type": "number",
+          "default": 75,
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Turn the status bar item to the warning color at this usage."
+        },
+        "claudeUsage.criticalPercent": {
+          "type": "number",
+          "default": 90,
+          "minimum": 1,
+          "maximum": 100,
+          "description": "Turn the status bar item to the error color at this usage."
+        },
+        "claudeUsage.claudePath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Full path to the Claude Code executable. Leave empty to use the one bundled with the official Claude Code extension, or the one on your PATH."
+        },
+        "claudeUsage.pricing": {
+          "type": "object",
+          "default": {},
+          "scope": "machine",
+          "markdownDescription": "Add or override prices, in USD per million tokens. Example: `{\"claude-opus-5-6\": {\"input\": 4, \"output\": 20, \"cacheRead\": 0.2}}`. Cache writes are derived from the input price (1.25x for 5 minutes, 2x for 1 hour).",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "input",
+              "output",
+              "cacheRead"
+            ],
+            "properties": {
+              "input": {
+                "type": "number"
+              },
+              "output": {
+                "type": "number"
+              },
+              "cacheRead": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
