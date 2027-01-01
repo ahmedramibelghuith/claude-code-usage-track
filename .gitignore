@@ -1,2 +1,8 @@
 node_modules/
 *.vsix
+
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+*.pem
